@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FPS Football Player</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F1B14">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <!-- ===== EKRAN: TWORZENIE ZAWODNIKA ===== -->
+  <section id="screen-onboarding" class="screen screen--onboarding">
+    <div class="onboarding-hero">
+      <p class="eyebrow">FPS FOOTBALL PLAYER</p>
+      <h1 class="display-huge">ZACZNIJ<br>KARIERĘ</h1>
+      <p class="onboarding-sub">Jeden zawodnik. Cała kariera. Świat, który żyje bez Ciebie.</p>
+    </div>
+
+    <form id="create-form" class="card form-card">
+      <label class="field">
+        <span>Imię</span>
+        <input type="text" id="firstName" value="Mateusz" required>
+      </label>
+      <label class="field">
+        <span>Nazwisko</span>
+        <input type="text" id="lastName" value="Kowalski" required>
+      </label>
+      <label class="field">
+        <span>Pozycja</span>
+        <select id="position">
+          <option value="GK">Bramkarz (GK)</option>
+          <option value="CB">Środkowy obrońca (CB)</option>
+          <option value="LB">Lewy obrońca (LB)</option>
+          <option value="RB">Prawy obrońca (RB)</option>
+          <option value="CDM">Defensywny pomocnik (CDM)</option>
+          <option value="CM">Środkowy pomocnik (CM)</option>
+          <option value="CAM">Ofensywny pomocnik (CAM)</option>
+          <option value="LM">Lewy pomocnik (LM)</option>
+          <option value="RM">Prawy pomocnik (RM)</option>
+          <option value="LW">Lewy skrzydłowy (LW)</option>
+          <option value="RW">Prawy skrzydłowy (RW)</option>
+          <option value="ST" selected>Napastnik (ST)</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn--primary">ROZPOCZNIJ KARIERĘ</button>
+    </form>
+  </section>
+
+  <!-- ===== EKRAN: HOME ===== -->
+  <section id="screen-home" class="screen screen--home hidden">
+
+    <header class="player-card card">
+      <div class="player-card__id">
+        <p class="eyebrow" id="home-club">—</p>
+        <h1 class="display-name" id="home-name">—</h1>
+        <p class="player-card__meta" id="home-meta">—</p>
+      </div>
+      <div class="ovr-ring" id="home-ovr-ring">
+        <span class="ovr-ring__value" id="home-ovr">--</span>
+        <span class="ovr-ring__label">OVR</span>
+      </div>
+    </header>
+
+    <div class="stat-row">
+      <div class="stat-pill">
+        <span class="stat-pill__label">FORMA</span>
+        <div class="bar"><div class="bar__fill bar__fill--gold" id="bar-form"></div></div>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-pill__label">KONDYCJA</span>
+        <div class="bar"><div class="bar__fill bar__fill--green" id="bar-condition"></div></div>
+      </div>
+    </div>
+
+    <p class="squad-status" id="squad-status">—</p>
+
+    <!-- Sygnaturowy element: karta meczu w formie biletu stadionowego -->
+    <div class="ticket" id="ticket">
+      <div class="ticket__row">
+        <span class="ticket__label">KOLEJKA</span>
+        <span class="ticket__label" id="ticket-matchday">— / —</span>
+      </div>
+      <div class="ticket__teams">
+        <span id="ticket-home">—</span>
+        <span class="ticket__vs">VS</span>
+        <span id="ticket-away">—</span>
+      </div>
+      <div class="ticket__perforation"></div>
+      <button id="btn-simulate" class="btn btn--primary btn--full">ROZEGRAJ KOLEJKĘ</button>
+    </div>
+
+    <div id="last-result" class="last-result hidden"></div>
+
+    <p class="news-eyebrow">📰 NEWS</p>
+    <p class="news-line" id="news-line">Sezon startuje — powodzenia w debiucie.</p>
+  </section>
+
+  <!-- ===== EKRAN: KLUB (skład) ===== -->
+  <section id="screen-club" class="screen screen--club hidden">
+    <h2 class="section-title">SKŁAD NA MECZ</h2>
+    <div id="squad-starting" class="squad-group">
+      <p class="squad-group__label">PODSTAWOWA JEDENASTKA</p>
+      <div class="squad-list" id="list-starting"></div>
+    </div>
+    <div class="squad-group">
+      <p class="squad-group__label">ŁAWKA</p>
+      <div class="squad-list" id="list-bench"></div>
+    </div>
+    <div class="squad-group">
+      <p class="squad-group__label">POZA KADRĄ MECZOWĄ</p>
+      <div class="squad-list" id="list-out"></div>
+    </div>
+  </section>
+
+  <!-- ===== EKRAN: ŚWIAT (tabela) ===== -->
+  <section id="screen-world" class="screen screen--world hidden">
+    <h2 class="section-title">TABELA — EKSTRAKLASA</h2>
+    <table class="table" id="league-table">
+      <thead>
+        <tr><th>#</th><th>Klub</th><th>M</th><th>PKT</th><th>+/-</th></tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </section>
+
+  <!-- ===== EKRAN: PROFIL ===== -->
+  <section id="screen-profile" class="screen screen--profile hidden">
+    <h2 class="section-title">PROFIL ZAWODNIKA</h2>
+    <div class="card profile-card" id="profile-card">—</div>
+  </section>
+
+  <!-- ===== DOLNE MENU (punkt 43) ===== -->
+  <nav class="bottom-nav hidden" id="bottom-nav">
+    <button class="nav-btn active" data-screen="home">
+      <span class="nav-icon">⌂</span><span>HOME</span>
+    </button>
+    <button class="nav-btn" data-screen="club">
+      <span class="nav-icon">▦</span><span>KLUB</span>
+    </button>
+    <button class="nav-btn" data-screen="world">
+      <span class="nav-icon">◎</span><span>ŚWIAT</span>
+    </button>
+    <button class="nav-btn" data-screen="profile">
+      <span class="nav-icon">☺</span><span>PROFIL</span>
+    </button>
+  </nav>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

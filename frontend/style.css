@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+/* ============================================================
+   TOKENY — "Matchday floodlight": nocny mecz pod sztucznym
+   światłem, karta następnego meczu jak bilet stadionowy.
+   ============================================================ */
+:root {
+  --bg: #0F1B14;
+  --surface: #16241C;
+  --surface-raised: #1C2E23;
+  --line: #2A4033;
+  --text-primary: #EDEFE6;
+  --text-secondary: #9FB3A6;
+  --accent-gold: #F2B705;
+  --accent-gold-dim: #7A5E10;
+  --accent-green: #3FA65C;
+  --accent-red: #E2543D;
+
+  --font-display: 'Teko', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 14px;
+  --nav-height: 72px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at top, rgba(242, 183, 5, 0.06), transparent 55%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 44px);
+}
+
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 20px 16px calc(var(--nav-height) + 24px);
+  position: relative;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- typografia ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin: 0 0 4px;
+}
+
+.display-huge {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  margin: 0 0 10px;
+}
+
+.display-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1;
+  margin: 0 0 4px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+  margin: 4px 0 16px;
+}
+
+/* ---------- karty ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+/* ---------- onboarding ---------- */
+.screen--onboarding { padding-top: 48px; }
+.onboarding-hero { margin-bottom: 28px; }
+.onboarding-sub { color: var(--text-secondary); font-size: 14px; margin: 0; max-width: 34ch; }
+
+.form-card { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+.field span { font-family: var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.field input, .field select {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 12px 12px;
+}
+.field input:focus, .field select:focus, button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 1px;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--accent-gold); color: #16240F; }
+.btn--primary:hover { filter: brightness(1.08); }
+.btn--full { width: 100%; }
+
+/* ---------- home: karta zawodnika ---------- */
+.player-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.player-card__meta { color: var(--text-secondary); font-size: 13px; margin: 0; }
+
+.ovr-ring {
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-gold);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ovr-ring__value { font-family: var(--font-display); font-size: 26px; line-height: 1; font-weight: 600; }
+.ovr-ring__label { font-family: var(--font-mono); font-size: 8px; color: var(--text-secondary); letter-spacing: 0.1em; }
+
+/* ---------- paski statystyk ---------- */
+.stat-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.stat-pill { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat-pill__label { font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); letter-spacing: 0.08em; }
+.bar { height: 6px; background: var(--surface-raised); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.bar__fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+.bar__fill--gold { background: var(--accent-gold); }
+.bar__fill--green { background: var(--accent-green); }
+
+.squad-status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+}
+
+/* ---------- sygnaturowy element: bilet meczowy ---------- */
+.ticket {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 18px 20px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.ticket__row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.ticket__label { font-family: var(--font-mono); font-size: 11px; color: var(--accent-gold); letter-spacing: 0.1em; }
+.ticket__teams {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--font-display); font-size: 24px; font-weight: 600;
+  margin-bottom: 16px;
+}
+.ticket__vs { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+.ticket__perforation {
+  height: 1px;
+  margin: 0 -18px 16px;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+}
+
+.last-result {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--accent-gold-dim);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.news-eyebrow { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); letter-spacing: 0.1em; margin-bottom: 4px; }
+.news-line { font-size: 14px; margin: 0; }
+
+/* ---------- klub / skład ---------- */
+.squad-group { margin-bottom: 20px; }
+.squad-group__label { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); letter-spacing: 0.08em; margin-bottom: 8px; }
+.squad-list { display: flex; flex-direction: column; gap: 6px; }
+.squad-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 12px; font-size: 14px;
+}
+.squad-row--user { border-color: var(--accent-gold); background: rgba(242,183,5,0.07); }
+.squad-row__pos { font-family: var(--font-mono); font-size: 11px; color: var(--accent-gold); width: 34px; flex-shrink: 0; }
+.squad-row__name { flex: 1; }
+.squad-row__ovr { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+
+/* ---------- świat / tabela ---------- */
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th {
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary);
+  text-align: left; letter-spacing: 0.06em; padding: 6px 8px; border-bottom: 1px solid var(--line);
+}
+.table td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.table tr.is-player-club td { color: var(--accent-gold); font-weight: 600; }
+
+/* ---------- profil ---------- */
+.profile-card { font-family: var(--font-mono); font-size: 13px; line-height: 2; white-space: pre-line; }
+
+/* ---------- dolne menu (punkt 43) ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  height: var(--nav-height);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-btn {
+  flex: 1;
+  background: none; border: none; color: var(--text-secondary);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  cursor: pointer;
+}
+.nav-btn.active { color: var(--accent-gold); }
+.nav-icon { font-size: 18px; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .bar__fill { transition: none; }
+}

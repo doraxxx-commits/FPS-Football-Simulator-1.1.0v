@@ -1,0 +1,10 @@
+{
+  "name": "FPS Football Player",
+  "short_name": "FPS Football",
+  "description": "Mobilny football career simulator — jeden zawodnik, cała kariera.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F1B14",
+  "theme_color": "#0F1B14",
+  "orientation": "portrait"
+}

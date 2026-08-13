@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: fps-football-player
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT backend.app:app
+    healthCheckPath: /api/health
+    autoDeploy: true
